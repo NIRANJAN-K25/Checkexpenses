@@ -20,10 +20,18 @@ export default function HistoryPage({ data, onDelete, onAdd }) {
       <button className="p plus" onClick={onAdd} aria-label="Add expense">+</button>
     </div>
     <div className="filters">
-      <input type="search" placeholder="Search description" aria-label="Search description" value={q} onChange={e => setQ(e.target.value)} />
-      <div className="dayf">
-        <input type="date" aria-label="Pick a date" min={minDay} max={today} value={day} onChange={e => pickDay(e.target.value)} />
-        <button className="link" onClick={() => setDay('')}>Clear date</button>
+      <div className="fbox">
+        <label className="lbl" htmlFor="qd">Search description</label>
+        <div className="sbox"><span className="sico">🔍</span>
+          <input id="qd" type="text" placeholder="Type a word" value={q} onChange={e => setQ(e.target.value)} /></div>
+      </div>
+      <div className="fbox">
+        <label className="lbl" htmlFor="qday">Search by date</label>
+        <div className="dayf">
+          <div className="sbox"><span className="sico">🔍</span>
+            <input id="qday" type="date" min={minDay} max={today} value={day} onChange={e => pickDay(e.target.value)} /></div>
+          <button className="link" onClick={() => setDay('')}>Clear date</button>
+        </div>
       </div>
     </div>
     <HistoryList data={rows} title={`Expenses (${rows.length})`} onDelete={onDelete} />

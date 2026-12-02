@@ -95,3 +95,9 @@ input[type=date],input[type=datetime-local]{min-height:46px;-webkit-appearance:n
 .filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .filters>input{flex:2;min-width:200px}
 .dayf{display:flex;align-items:center;gap:8px;flex:1;min-width:220px}
+.filters{align-items:flex-end}
+.fbox{flex:1;min-width:220px}
+.fbox .lbl{margin-top:0}
+.sbox{position:relative;flex:1}
+.sico{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:.95rem;pointer-events:none}
+.sbox input{padding-left:38px}
