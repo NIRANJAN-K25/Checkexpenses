@@ -89,3 +89,9 @@ input[type=date],input[type=datetime-local]{min-height:46px;-webkit-appearance:n
  .lbrand,.lcard,.lbottom{grid-column:1;grid-row:auto}
  .lbottom{padding:24px 24px 32px}
 }
+.hhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.hhead .title{margin:0}
+.plus{width:44px;height:44px;border-radius:50%;font-size:1.6rem;line-height:1;padding:0}
+.filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.filters>input{flex:2;min-width:200px}
+.dayf{display:flex;align-items:center;gap:8px;flex:1;min-width:220px}
