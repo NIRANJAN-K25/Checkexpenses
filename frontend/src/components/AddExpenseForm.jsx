@@ -7,7 +7,7 @@ export default function AddExpenseForm({ onSaved }) {
   const [amount, setAmount] = useState(''), [when, setWhen] = useState(nowLocal()), [desc, setDesc] = useState('');
   const [lang, setLang] = useState(() => localStorage.getItem('voiceLang') || 'en-IN'), [msg, setMsg] = useState(''), [listening, setListening] = useState(false);
   const rec = useRef(), base = useRef(''), edited = useRef(false);
-  useEffect(() => { const t = setInterval(() => { if (!edited.current) setWhen(nowLocal()); }, 20000); return () => clearInterval(t); }, []);
+  useEffect(() => { const t = setInterval(() => { if (!edited.current) setWhen(nowLocal()); }, 1000); return () => clearInterval(t); }, []);
 
   const save = async () => {
     setMsg('');
