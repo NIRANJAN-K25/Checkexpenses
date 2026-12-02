@@ -100,4 +100,4 @@ input[type=date],input[type=datetime-local]{min-height:46px;-webkit-appearance:n
 .fbox .lbl{margin-top:0}
 .sbox{position:relative;flex:1}
 .sico{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:.95rem;pointer-events:none}
-.sbox input{padding-left:38px}
+.sbox input[type=text]{padding-left:38px}

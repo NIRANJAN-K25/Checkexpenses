@@ -22,13 +22,13 @@ export default function HistoryPage({ data, onDelete, onAdd }) {
     <div className="filters">
       <div className="fbox">
         <label className="lbl" htmlFor="qd">Search description</label>
-        <div className="sbox"><span className="sico">🔍</span>
+        <div className="sbox"><span className="sico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></span>
           <input id="qd" type="text" placeholder="Type a word" value={q} onChange={e => setQ(e.target.value)} /></div>
       </div>
       <div className="fbox">
         <label className="lbl" htmlFor="qday">Search by date</label>
         <div className="dayf">
-          <div className="sbox"><span className="sico">🔍</span>
+          <div className="sbox">
             <input id="qday" type="date" min={minDay} max={today} value={day} onChange={e => pickDay(e.target.value)} /></div>
           <button className="link" onClick={() => setDay('')}>Clear date</button>
         </div>
