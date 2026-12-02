@@ -14,7 +14,7 @@ function Shell({ me }) {
   const logout = async () => { await authService.logout(); location.reload(); };
   return <div className="shell">
     <aside className="side">
-      <div className="brand"><i>₹</i>CheckExpense</div>
+      <div className="brand"><i>₹</i>Checkexpense</div>
       <nav className="nav">{NAV.map(([k, ic, l]) =>
         <button key={k} className={page === k ? 'on' : ''} onClick={() => setPage(k)}><span>{ic}</span>{l}</button>)}</nav>
       <div className="me">
