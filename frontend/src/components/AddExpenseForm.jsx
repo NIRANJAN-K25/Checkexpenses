@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import expenseService from '../services/expenseService.js';
 import { nowLocal, dkey } from '../utils/dates.js';
 
@@ -6,15 +6,18 @@ export default function AddExpenseForm({ onSaved }) {
   const yearAgo = () => { const d = new Date(); d.setFullYear(d.getFullYear() - 1); return dkey(d) + 'T00:00'; };
   const [amount, setAmount] = useState(''), [when, setWhen] = useState(nowLocal()), [desc, setDesc] = useState('');
   const [lang, setLang] = useState(() => localStorage.getItem('voiceLang') || 'en-IN'), [msg, setMsg] = useState(''), [listening, setListening] = useState(false);
-  const rec = useRef(), base = useRef('');
+  const rec = useRef(), base = useRef(''), edited = useRef(false);
+  useEffect(() => { const t = setInterval(() => { if (!edited.current) setWhen(nowLocal()); }, 20000); return () => clearInterval(t); }, []);
 
   const save = async () => {
     setMsg('');
     if (amount === '' || +amount < 0) return setMsg('Enter an amount.');
-    if (new Date(when) > new Date()) return setMsg('Date cannot be in the future.');
-    if (new Date(when) < new Date(yearAgo())) return setMsg('You can only add dates from the last 1 year.');
+    const w = edited.current ? when : nowLocal();
+    if (new Date(w) > new Date()) return setMsg('Date cannot be in the future.');
+    if (new Date(w) < new Date(yearAgo())) return setMsg('You can only add dates from the last 1 year.');
     try {
-      await expenseService.create({ amount, date: new Date(when).toISOString(), description: desc.trim() });
+      await expenseService.create({ amount, date: new Date(w).toISOString(), description: desc.trim() });
+      edited.current = false;
       setAmount(''); setDesc(''); setWhen(nowLocal()); setMsg('Saved.'); onSaved();
     } catch (e) { setMsg(e.message); }
   };
@@ -35,8 +38,8 @@ export default function AddExpenseForm({ onSaved }) {
       <div className="amt-wrap"><span className="cur">₹</span>
         <input id="amount" className="amt" type="number" inputMode="decimal" enterKeyHint="done" onKeyDown={e => e.key === 'Enter' && e.target.blur()} min="0" step="0.01" placeholder="0" value={amount} onChange={e => setAmount(e.target.value)} /></div>
       <label className="lbl" htmlFor="when">Date and time</label>
-      <input id="when" type="datetime-local" min={yearAgo()} max={nowLocal()} value={when} onChange={e => setWhen(e.target.value)} />
-      <button className="link" onClick={() => setWhen(nowLocal())}>Set to now</button>
+      <input id="when" type="datetime-local" min={yearAgo()} max={nowLocal()} value={when} onChange={e => { edited.current = true; setWhen(e.target.value); }} />
+      <button className="link" onClick={() => { edited.current = false; setWhen(nowLocal()); }}>Set to now</button>
     </div>
     <div>
       <label className="lbl" htmlFor="desc">Description</label>
