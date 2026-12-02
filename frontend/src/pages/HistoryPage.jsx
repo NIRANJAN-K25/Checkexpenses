@@ -17,7 +17,7 @@ export default function HistoryPage({ data, onDelete, onAdd }) {
   return <>
     <div className="hhead">
       <h1 className="title">History</h1>
-      <button className="p plus" onClick={onAdd} aria-label="Add expense">+</button>
+      <button className="p plus" onClick={onAdd}>+ Expense</button>
     </div>
     <div className="filters">
       <div className="fbox">
