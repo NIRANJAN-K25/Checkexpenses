@@ -101,7 +101,8 @@ input[type=date],input[type=datetime-local]{min-height:46px;-webkit-appearance:n
 .fbox .lbl{margin-top:0}
 .sbox{position:relative;flex:1}
 .sico{position:absolute;left:12px;top:calc(50% + 1px);transform:translateY(-50%);pointer-events:none;color:var(--ink);display:flex;line-height:0}.sico svg{display:block}
-.sbox input[type=text]{padding-right:46px}
+.sbox input[type=text]{padding-left:38px;padding-right:46px}
+.sbox .smic svg{position:static;left:auto;right:auto;top:auto;transform:none}
 .smic{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;padding:0;border:0;background:none;display:grid;place-items:center;border-radius:50%;color:var(--ink)}
 .smic.rec{background:var(--bad);color:#fff;animation:pulse 1.2s infinite}
 mark{background:#d9b94a55;color:inherit;border-radius:4px;padding:0 2px}
