@@ -5,6 +5,7 @@ import Login from './pages/LoginPage.jsx';
 import AddPage from './pages/AddPage.jsx';
 import HistoryPage from './pages/HistoryPage.jsx';
 import AnalysisPage from './pages/AnalysisPage.jsx';
+import ThemeToggle from './components/ThemeToggle.jsx';
 
 const NAV = [['add', '＋', 'Expense'], ['history', '🕘', 'History'], ['analysis', '📊', 'Check']];
 
@@ -22,8 +23,9 @@ function Shell({ me }) {
         <div><b>{me.name}</b><small>{me.email}</small></div>
         <button className="link" onClick={logout}>Log out</button></div>
     </aside>
-    <header className="top"><div className="brand"><i>₹</i>Checkexpense</div><button className="link" onClick={logout}>Log out</button></header>
+    <header className="top"><div className="brand"><i>₹</i>Checkexpense</div><div className="topr"><ThemeToggle /><button className="link" onClick={logout}>Log out</button></div></header>
     <main className="main">
+      <div className="mtop"><ThemeToggle /></div>
       {page === 'add' && <AddPage data={data} onSaved={reload} onDelete={remove} onViewAll={() => setPage('history')} />}
       {page === 'history' && <HistoryPage data={data} onDelete={remove} onAdd={() => setPage('add')} />}
       {page === 'analysis' && <AnalysisPage data={data} start={me.createdAt} />}
