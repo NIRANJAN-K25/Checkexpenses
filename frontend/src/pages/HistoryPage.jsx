@@ -35,7 +35,7 @@ export default function HistoryPage({ data, onDelete, onAdd }) {
       <div className="fbox">
         <label className="lbl" htmlFor="qd">Search description</label>
         <div className="sbox"><span className="sico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></span>
-          <input id="qd" type="text" placeholder="     Type or speak a word" value={q} onChange={e => setQ(e.target.value)} />
+          <input id="qd" type="text" placeholder="Type or speak a word" value={q} onChange={e => setQ(e.target.value)} />
           <button type="button" className={'smic' + (listening ? ' rec' : '')} onClick={mic} aria-label="Search by voice">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg></button></div>
       </div>
